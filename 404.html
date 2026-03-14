@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7c3aed" />
+    <title>Age Calculator | Frontend Interview Submission</title>
+    <meta
+      name="description"
+      content="A polished age calculator with exact age calculation, validation, keyboard shortcuts, reusable history, dark mode, and bilingual support."
+    />
+    <meta property="og:title" content="Age Calculator | Frontend Interview Submission" />
+    <meta
+      property="og:description"
+      content="Accessible age calculator with Arabic and English support, dark mode, keyboard polish, and reusable history actions."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./assets/images/og-cover.svg" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Age Calculator | Frontend Interview Submission" />
+    <meta
+      name="twitter:description"
+      content="Accessible, polished, bilingual age calculator built with plain HTML, CSS, and JavaScript."
+    />
+    <meta name="twitter:image" content="./assets/images/og-cover.svg" />
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/main.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="app-card app-card--animated" aria-labelledby="page-title">
+        <header class="app-header">
+          <div>
+            <p class="eyebrow" data-i18n="eyebrow">Interview Project</p>
+            <h1 id="page-title" data-i18n="pageTitle">Age Calculator</h1>
+            <p class="intro-text" data-i18n="introText">
+              Enter a valid birth date to calculate the exact age in years, months, and days.
+            </p>
+          </div>
+
+          <div class="header-actions">
+            <button
+              type="button"
+              class="chip-button"
+              id="language-toggle"
+              aria-label="Switch language"
+              title="Alt + L"
+            >
+              <span class="chip-button__icon" aria-hidden="true">🌐</span>
+              <span class="chip-button__text" data-language-text>العربية</span>
+            </button>
+
+            <button
+              type="button"
+              class="chip-button"
+              id="theme-toggle"
+              aria-label="Switch color theme"
+              aria-pressed="false"
+              title="Alt + T"
+            >
+              <span class="chip-button__icon theme-toggle__icon" aria-hidden="true">🌙</span>
+              <span class="chip-button__text theme-toggle__text">Dark mode</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="shortcut-bar" aria-label="Keyboard shortcuts">
+          <span class="shortcut-pill" data-i18n="shortcutEnter">Enter to calculate</span>
+          <span class="shortcut-pill" data-i18n="shortcutEscape">Esc to reset</span>
+          <span class="shortcut-pill" data-i18n="shortcutTheme">Alt + T theme</span>
+          <span class="shortcut-pill" data-i18n="shortcutLanguage">Alt + L language</span>
+        </div>
+
+        <div class="app-layout">
+          <section class="panel panel--form" aria-labelledby="form-title">
+            <div class="panel__header">
+              <h2 id="form-title" data-i18n="formTitle">Birth date</h2>
+              <p class="panel__text" data-i18n="formText">
+                Use a real past date. The app checks empty fields, invalid dates, and future dates.
+              </p>
+            </div>
+
+            <form id="age-form" class="age-form" novalidate>
+              <div class="field-grid">
+                <div class="field-group">
+                  <label for="day" class="field-label" data-i18n="dayLabel">Day</label>
+                  <input
+                    id="day"
+                    name="day"
+                    class="field-input"
+                    type="number"
+                    inputmode="numeric"
+                    placeholder="DD"
+                    min="1"
+                    max="31"
+                    aria-describedby="day-error"
+                    autocomplete="bday-day"
+                  />
+                  <p id="day-error" class="field-error" aria-live="polite"></p>
+                </div>
+
+                <div class="field-group">
+                  <label for="month" class="field-label" data-i18n="monthLabel">Month</label>
+                  <input
+                    id="month"
+                    name="month"
+                    class="field-input"
+                    type="number"
+                    inputmode="numeric"
+                    placeholder="MM"
+                    min="1"
+                    max="12"
+                    aria-describedby="month-error"
+                    autocomplete="bday-month"
+                  />
+                  <p id="month-error" class="field-error" aria-live="polite"></p>
+                </div>
+
+                <div class="field-group">
+                  <label for="year" class="field-label" data-i18n="yearLabel">Year</label>
+                  <input
+                    id="year"
+                    name="year"
+                    class="field-input"
+                    type="number"
+                    inputmode="numeric"
+                    placeholder="YYYY"
+                    min="1900"
+                    max="2100"
+                    aria-describedby="year-error"
+                    autocomplete="bday-year"
+                  />
+                  <p id="year-error" class="field-error" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <div class="status-box" id="status-box" aria-live="polite">
+                <span class="status-box__dot" aria-hidden="true"></span>
+                <p id="status-text" data-i18n="statusIdle">Ready for a new calculation.</p>
+              </div>
+
+              <div class="action-row">
+                <button type="button" class="button button--ghost" id="reset-button" data-i18n="resetButton">
+                  Reset
+                </button>
+                <button type="submit" class="button button--primary" id="calculate-button" data-i18n="submitButton">
+                  Calculate age
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel panel--result" aria-labelledby="result-title" aria-live="polite" aria-atomic="true">
+            <div class="panel__header panel__header--with-action">
+              <div>
+                <h2 id="result-title" data-i18n="resultTitle">Result</h2>
+                <p id="result-summary" class="panel__text" data-i18n="resultIdle">
+                  Fill in the form to see the result.
+                </p>
+              </div>
+
+              <div class="result-actions">
+                <button type="button" class="mini-action is-hidden" id="copy-summary-button" data-i18n="copySummary">
+                  Copy summary
+                </button>
+                <button type="button" class="mini-action is-hidden" id="share-link-button" data-i18n="shareLink">
+                  Copy share link
+                </button>
+              </div>
+            </div>
+
+            <div class="result-state result-state--empty" id="result-empty-state">
+              <p class="result-state__emoji" aria-hidden="true">🧮</p>
+              <p class="result-state__text" data-i18n="emptyState">Your age result will appear here after calculation.</p>
+            </div>
+
+            <div class="result-grid is-hidden" id="result-grid">
+              <article class="result-card result-card--animated">
+                <p id="years-result" class="result-card__value">--</p>
+                <p class="result-card__label" data-i18n="yearsUnit">Years</p>
+              </article>
+              <article class="result-card result-card--animated">
+                <p id="months-result" class="result-card__value">--</p>
+                <p class="result-card__label" data-i18n="monthsUnit">Months</p>
+              </article>
+              <article class="result-card result-card--animated">
+                <p id="days-result" class="result-card__value">--</p>
+                <p class="result-card__label" data-i18n="daysUnit">Days</p>
+              </article>
+            </div>
+
+            <div class="history-box">
+              <div class="history-box__header">
+                <h3 class="tip-box__title" data-i18n="historyTitle">Recent calculations</h3>
+                <button type="button" class="history-clear" id="clear-history-button" data-i18n="clearHistory">
+                  Clear history
+                </button>
+              </div>
+              <ul class="history-list" id="history-list"></ul>
+              <p class="history-empty" id="history-empty" data-i18n="historyEmpty">
+                No saved calculations yet.
+              </p>
+            </div>
+
+            <div class="tip-box">
+              <h3 class="tip-box__title" data-i18n="featureTitle">What this version adds</h3>
+              <ul class="tip-box__list">
+                <li data-i18n="featureOne">Keyboard shortcuts for common actions</li>
+                <li data-i18n="featureTwo">Reusable history items with delete controls</li>
+                <li data-i18n="featureThree">Copy summary interaction and polished animations</li>
+                <li data-i18n="featureFour">GitHub-ready cleanup with CI and license</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./assets/js/main.js"></script>
+  </body>
+</html>
